@@ -1,0 +1,6 @@
+{
+  "name": "Folio",
+  "description": "Modular Notion-style life & work planner with yearly, monthly, and daily planning, custom databases, habit trackers, and task prioritization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

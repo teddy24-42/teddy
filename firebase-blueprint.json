@@ -1,0 +1,340 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private workspace settings and annual focus theme for a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the workspace owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "User display name."
+        },
+        "yearTheme": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Annual guiding theme or motto."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["ownerId", "displayName", "yearTheme", "updatedAt"]
+    },
+    "PlannerTask": {
+      "title": "PlannerTask",
+      "description": "A daily, monthly, or yearly task/goal item with Eisenhower quadrant prioritization.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["todo", "in_progress", "done"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "quadrant": {
+          "type": "string",
+          "enum": ["do_first", "schedule", "delegate", "eliminate"]
+        },
+        "horizon": {
+          "type": "string",
+          "enum": ["daily", "weekly", "monthly", "yearly"]
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "timeBlock": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "monthKey": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "quarter": {
+          "type": "string",
+          "enum": ["", "Q1", "Q2", "Q3", "Q4"]
+        },
+        "year": {
+          "type": "number"
+        },
+        "progress": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "notes",
+        "status",
+        "priority",
+        "quadrant",
+        "horizon",
+        "dueDate",
+        "timeBlock",
+        "monthKey",
+        "quarter",
+        "year",
+        "progress",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "A recurring habit tracked across daily, weekly, and monthly grids.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "targetPerWeek": {
+          "type": "number"
+        },
+        "completedDates": {
+          "type": "array",
+          "description": "Bounded list of ISO date strings (YYYY-MM-DD), max 400 entries."
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "category",
+        "targetPerWeek",
+        "completedDates",
+        "archived",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomDatabase": {
+      "title": "CustomDatabase",
+      "description": "User-defined Notion-style database schema with typed columns and default view.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "defaultView": {
+          "type": "string",
+          "enum": ["table", "board", "calendar"]
+        },
+        "columns": {
+          "type": "array",
+          "description": "Bounded list of up to 20 column definition maps."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "description",
+        "defaultView",
+        "columns",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DatabaseRow": {
+      "title": "DatabaseRow",
+      "description": "A record inside a user-defined custom database.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "databaseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "cells": {
+          "type": "object",
+          "description": "Map of columnId to cell value (max 25 entries)."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "databaseId",
+        "title",
+        "cells",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspacePage": {
+      "title": "WorkspacePage",
+      "description": "A modular block-based document page for daily, monthly, yearly, or general notes.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "horizonTag": {
+          "type": "string",
+          "enum": ["general", "daily", "monthly", "yearly"]
+        },
+        "dateRef": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "blocks": {
+          "type": "array",
+          "description": "Bounded list of up to 100 content blocks."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "horizonTag",
+        "dateRef",
+        "blocks",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user workspace settings document."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/PlannerTask" },
+      "description": "User's daily, monthly, and yearly tasks and goals."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/Habit" },
+      "description": "User's habit tracker definitions and bounded completion dates."
+    },
+    "/users/{userId}/databases/{databaseId}": {
+      "schema": { "$ref": "#/entities/CustomDatabase" },
+      "description": "User's custom Notion-style database definitions."
+    },
+    "/users/{userId}/databases/{databaseId}/rows/{rowId}": {
+      "schema": { "$ref": "#/entities/DatabaseRow" },
+      "description": "Rows belonging to a specific custom database."
+    },
+    "/users/{userId}/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/WorkspacePage" },
+      "description": "Block-based workspace pages and planning notes."
+    }
+  }
+}
